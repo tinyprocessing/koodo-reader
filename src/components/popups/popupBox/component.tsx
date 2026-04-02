@@ -6,6 +6,7 @@ import PopupDict from "../popupDict";
 import { PopupBoxProps, PopupBoxStates } from "./interface";
 import { getIframeDoc } from "../../../utils/reader/docUtil";
 import PopupAssist from "../popupAssist";
+import PopupEsRu from "../popupEsRu";
 import { isElectron } from "react-device-detect";
 import { ConfigService } from "../../../assets/lib/kookit-extra-browser.min";
 
@@ -163,6 +164,8 @@ class PopupBox extends React.Component<PopupBoxProps, PopupBoxStates> {
             <PopupDict {...PopupProps} />
           ) : this.props.menuMode === "assistant" ? (
             <PopupAssist {...PopupProps} />
+          ) : this.props.menuMode === "esru" ? (
+            <PopupEsRu {...PopupProps} />
           ) : null}
           <span
             className="icon-close popup-close"

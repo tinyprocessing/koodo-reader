@@ -22,6 +22,8 @@ const fs = require("fs");
 const configDir = app.getPath("userData");
 const dirPath = path.join(configDir, "uploads");
 const packageJson = require("./package.json");
+const esru = require("./src/esru/main-esru");
+esru.registerHandlers();
 let mainWin;
 let tray = null;
 let isQuitting = false;

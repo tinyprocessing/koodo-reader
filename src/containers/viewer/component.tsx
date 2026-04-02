@@ -465,6 +465,18 @@ class Viewer extends React.Component<ViewerProps, ViewerState> {
         this.props.handleLeaveReader("top");
         this.props.handleLeaveReader("bottom");
       });
+      // ES-RU: double-click opens dictionary popup directly
+      doc.addEventListener("dblclick", (event) => {
+        let selection = doc!.getSelection();
+        if (!selection || selection.rangeCount === 0) return;
+        let text = selection.toString().trim();
+        if (!text || text.length < 2) return;
+        let rect = selection.getRangeAt(0).getBoundingClientRect();
+        this.setState({ rect });
+        this.props.handleOriginalText(text);
+        this.props.handleMenuMode("esru");
+        this.props.handleOpenMenu(true);
+      });
       doc.addEventListener("mouseup", (event) => {
         if (
           this.props.currentBook.format === "PDF" &&
@@ -491,6 +503,15 @@ class Viewer extends React.Component<ViewerProps, ViewerState> {
         if (!selection || selection.rangeCount === 0) return;
 
         var rect = selection.getRangeAt(0).getBoundingClientRect();
+        // ES-RU: multi-word selection opens translate directly (skip menu)
+        let selectedText = selection.toString().trim();
+        if (selectedText && selectedText.split(/\s+/).length > 1) {
+          this.setState({ rect });
+          this.props.handleOriginalText(selectedText);
+          this.props.handleMenuMode("esru");
+          this.props.handleOpenMenu(true);
+          return;
+        }
         this.setState({ rect });
       });
       doc.addEventListener("contextmenu", (event) => {
@@ -550,7 +571,8 @@ class Viewer extends React.Component<ViewerProps, ViewerState> {
         (this.props.menuMode === "dict" ||
           this.props.menuMode === "trans" ||
           this.props.menuMode === "assistant" ||
-          this.props.menuMode === "note") ? (
+          this.props.menuMode === "note" ||
+          this.props.menuMode === "esru") ? (
           <PopupBox
             {...{
               rendition: this.props.htmlBook.rendition,

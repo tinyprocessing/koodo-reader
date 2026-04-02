@@ -9,6 +9,7 @@ import {
   handleMenuMode,
   handleNoteKey,
   handleOpenMenu,
+  handleOriginalText,
   handleCurrentChapter,
   handleCurrentChapterIndex,
   handleFetchNotes,
@@ -63,6 +64,7 @@ const actionCreator = {
   handleReaderMode,
   handleFetchAuthed,
   handleScale,
+  handleOriginalText,
 };
 export default connect(
   mapStateToProps,

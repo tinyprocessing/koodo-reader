@@ -368,18 +368,10 @@ class ImportLocal extends React.Component<ImportLocalProps, ImportLocalState> {
             }
           >
             {this.props.isCollapsed && this.state.width < 950 ? null : (
-              <div
-                className="more-import-option"
-                onClick={(e) => {
-                  e.stopPropagation(); // Prevent triggering the Dropzone
-                  this.toggleMoreOptions();
-                }}
-              >
-                <span className="dropdown-triangle"></span>
-                {this.state.isMoreOptionsVisible && (
+              <div style={{ display: "none" }}>
+                {false && (
                   <div
                     className="more-options-dropdown"
-                    onMouseLeave={this.toggleMoreOptions}
                     style={
                       this.state.width < 950
                         ? {

@@ -34,6 +34,7 @@ export interface ViewerProps {
   handleNoteKey: (key: string) => void;
   handleOpenMenu: (isOpenMenu: boolean) => void;
   handleMenuMode: (menu: string) => void;
+  handleOriginalText: (originalText: string) => void;
   handleReaderMode: (readerMode: string) => void;
   handleCurrentChapter: (currentChapter: string) => void;
   handleCurrentChapterIndex: (currentChapterIndex: number) => void;
